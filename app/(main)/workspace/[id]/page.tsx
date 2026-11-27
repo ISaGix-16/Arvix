@@ -12,7 +12,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import React from "react";
-import CanvasEditor from "./_components/CanvasEditor";
+import { CanvasEditor } from "./_components/CanvasEditor";
 import { TLEditorSnapshot } from "tldraw";
 import { Block } from "@blocknote/core";
 import { DocEditor } from "../../../../components/DocEditorLoader";
@@ -90,7 +90,18 @@ const WorkspacePage = async ({
           </div>
 
           <div className="flex flex-1 items-center justify-end gap-2">
-            {/* TODO: ShareDialog, AgentToggleButton */}
+            <PlanButton upgradeOnlyWhenOut />
+            <ShareDialog
+              workspaceId={id}
+              workspaceName={workspace.name}
+              initialShareToken={workspace.shareToken}
+              canShare={entitlements.publicSharing}
+              canExportPdf={entitlements.pdfExport}
+            />
+            <AgentToggleButton
+              workspaceId={id}
+              initialPrompt={typeof prompt === "string" ? prompt : undefined}
+            />
           </div>
         </header>
         <ResizablePanelGroup
@@ -105,8 +116,8 @@ const WorkspacePage = async ({
                 initialContent={workspace.doc?.content as Block[] | null}
                 initialState={
                   workspace.doc?.yjsState
-                  ? Buffer.from(workspace.doc.yjsState).toString("base64")
-                  : null
+                    ? Buffer.from(workspace.doc.yjsState).toString("base64")
+                    : null
                 }
               />
             </ResizablePanel>
