@@ -17,7 +17,7 @@ export async function saveDocContent(
 
   await prisma.$transaction(async (tx) => {
     const [row] = await tx.$queryRaw<{ yjsState: Uint8Array | null }[]>`
-    SELECT "yjsState" FROM "Doc" WHERE "workspaceId = ${workspaceId} for UPDATE`;
+    SELECT "yjsState" FROM "Doc" WHERE "workspaceId" = ${workspaceId} FOR UPDATE`;
 
     const merged = row?.yjsState
       ? Y.mergeUpdates([row.yjsState, incoming])

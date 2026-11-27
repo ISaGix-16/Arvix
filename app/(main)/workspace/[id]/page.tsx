@@ -16,6 +16,14 @@ import { CanvasEditor } from "./_components/CanvasEditor";
 import { TLEditorSnapshot } from "tldraw";
 import { Block } from "@blocknote/core";
 import { DocEditor } from "../../../../components/DocEditorLoader";
+import {
+  getEntitlements,
+  workspaceOwnerId,
+  workspaceOwnerSelect,
+} from "@/lib/billing";
+import { PlanButton } from "@/components/PlanButton";
+import { ShareDialog } from "./_components/ShareDialog";
+import { AgentToggleButton } from "./_components/AgentToggleButton";
 
 type ViewMode = "doc" | "canvas" | "both";
 
@@ -28,7 +36,7 @@ const WorkspacePage = async ({
   searchParams,
 }: PageProps<"/workspace/[id]">) => {
   const { id } = await params;
-  const { view: viewParam } = await searchParams;
+  const { view: viewParam, prompt } = await searchParams;
   const view = parseViewMode(viewParam);
 
   if (!(await canAccessWorkspace(id))) notFound();
@@ -37,12 +45,15 @@ const WorkspacePage = async ({
     where: { id },
     select: {
       name: true,
+      shareToken: true,
+      ...workspaceOwnerSelect,
       doc: { select: { content: true, yjsState: true } },
       canvas: { select: { content: true } },
     },
   });
 
   if (!workspace) notFound();
+  const entitlements = await getEntitlements(workspaceOwnerId(workspace));
 
   const showDoc = view === "doc" || view === "both";
   const showCanvas = view === "canvas" || view === "both";

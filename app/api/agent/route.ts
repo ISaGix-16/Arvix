@@ -1,3 +1,4 @@
+import { agentToolDefs } from "@/lib/agent-tools";
 import { checkUser } from "@/actions/check-user";
 import { canAccessWorkspace } from "@/lib/workspace-access";
 import { convertToModelMessages, streamText, type UIMessage } from "ai";
@@ -34,7 +35,8 @@ Canvas layout rules: diagrams must never look cluttered or have overlapping shap
 - Horizontal gap between side-by-side boxes (e.g. Yes/No branches): at least 120px of empty space (next x >= previous x + previous width + 120).
 - Plan positions box by box, adding up real sizes as you go, before creating shapes.
 - A title (createText) goes centered above the whole diagram, at least 100px above the topmost box.
-- Give each ERD table its own column with at least 150px of horizontal clearance, since tables grow with their column count.`;
+- Give each ERD table its own column with at least 150px of horizontal clearance, since tables grow with their column count.
+- Never delete shapes you created earlier in this turn. Only delete when the user explicitly asks to remove or replace something. Do not clear the canvas before drawing unless asked.`;
 
 const NOT_OPEN = "(not open in this view, so its tools will fail)";
 
@@ -68,10 +70,11 @@ export async function POST(req: Request) {
       );
   }
 
-  const result = streamText({
+    const result = streamText({
     model: google("gemini-3.5-flash-lite"),
     system: `${SYSTEM_PROMPT}\n\nCurrent canvas state:\n${canvasContext ?? NOT_OPEN}\n\nCurrent doc state:\n${docContext ?? NOT_OPEN}`,
     messages: await convertToModelMessages(messages),
+    tools: agentToolDefs,
 
     providerOptions: {
       google: { thinkingConfig: { includeThoughts: true } },

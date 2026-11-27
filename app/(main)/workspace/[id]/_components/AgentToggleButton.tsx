@@ -51,7 +51,7 @@ export function AgentToggleButton({
         ) : (
           <>
             <Image
-              src="/brand/mascot.png"
+              src="/logos/arvix-mark-white.png"
               alt=""
               width={16}
               height={16}
