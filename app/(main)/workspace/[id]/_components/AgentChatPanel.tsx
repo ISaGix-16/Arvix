@@ -11,10 +11,11 @@ import {
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
-import { MicButton } from "@/components/MicButton";
+
 import { useUpgradeDialog } from "@/components/UpgradeDialog";
 import { PROMPT_LIMIT_ERROR, UPGRADE_REASONS } from "@/lib/plan-limits";
 import { submitOnEnter } from "@/lib/utils";
+import { MicButton } from "@/components/MicButton";
 
 export function AgentChatPanel({
   chat,

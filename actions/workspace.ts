@@ -3,12 +3,13 @@
 import { auth } from "@clerk/nextjs/server";
 import { checkUser } from "./check-user";
 import { scopeWhere } from "@/lib/workspace-scope";
-import { getEntitlements, workspaceOwnerSelect } from "@/lib/billing";
+import { getEntitlements, getWorkspaceOwnerId, workspaceOwnerSelect } from "@/lib/billing";
 import { prisma } from "@/lib/prisma";
 import { FREE_WORKSPACE_LIMIT, LimitError } from "@/lib/plan-limits";
 import { revalidatePath } from "next/cache";
 import { WorkspaceStatus } from "@/lib/generated/prisma/enums";
 import { canAccessWorkspace } from "@/lib/workspace-access";
+import { randomBytes } from "node:crypto";
 
 function revalidateWorkspaceLists() {
   revalidatePath("/dashbaord");
@@ -143,4 +144,24 @@ export async function moveWorkspace(
     where: { id: workspaceId },
     data: { status, position },
   });
+}
+
+export async function setWorkspaceSharing(
+  workspaceId: string,
+  enabled: boolean
+): Promise<{ shareToken: string | null } | { limit: LimitError }> {
+  if (!(await canAccessWorkspace(workspaceId))) throw new Error("Workspace not found");
+
+  if (enabled && !(await getEntitlements(await getWorkspaceOwnerId(workspaceId))).publicSharing) {
+    return { limit: "sharing" };
+  }
+
+  const { shareToken } = await prisma.workspace.update({
+    where: { id: workspaceId },
+    data: { shareToken: enabled ? randomBytes(24).toString("base64url") : null },
+    select: { shareToken: true },
+  });
+
+  revalidatePath(`/workspace/${workspaceId}`);
+  return { shareToken };
 }
