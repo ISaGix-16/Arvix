@@ -8,7 +8,6 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "./ui/dialog";
 import { Sparkles } from "lucide-react";
 
@@ -42,7 +41,9 @@ export const UpgradeDialogProvider = ({
         modal={false}
         open={reason !== null}
         onOpenChange={(open) => !open && close()}>
-        <DialogContent className="max-h-[90dvh] overflow-y-auto border-border bg-background text-foreground shadow-2xl sm:max-w-5xl">
+        <DialogContent
+          onInteractOutside={(e) => e.preventDefault()}
+          className="max-h-[90dvh] overflow-y-auto border-border bg-background text-foreground shadow-2xl sm:max-w-5xl">
           <DialogHeader className="items-center space-y-3 text-center">
             <div className="flex size-12 items-center justify-center rounded-2xl border border-brand/20 bg-brand/10">
               <Sparkles className="size-6 text-brand" aria-hidden="true" />

@@ -52,8 +52,12 @@ function WorkspaceForm({ onDone }: { onDone: () => void }) {
     if (!result) return;
     onDone();
 
-    if ("limit" in result) return openUpgrade(UPGRADE_REASONS[result.limit]);
-    toast.success("Workspace created")
+    if ("limit" in result) {
+      // Let the create dialog finish closing before the upgrade dialog opens.
+      setTimeout(() => openUpgrade(UPGRADE_REASONS[result.limit]), 250);
+      return;
+    }
+    toast.success("Workspace created");
     router.push(`/workspace/${result.workspace.id}`);
   };
 

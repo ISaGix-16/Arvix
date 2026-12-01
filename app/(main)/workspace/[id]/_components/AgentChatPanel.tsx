@@ -39,6 +39,25 @@ export function AgentChatPanel({
     setInput("");
   };
 
+  // All tool calls of one reply fold into a single collapsed row. Click to see the steps.
+  function ToolSteps({ steps }: { steps: { name: string; done: boolean }[] }) {
+    const running = steps.some((s) => !s.done);
+    return (
+      <details className="rounded-md bg-black/20 text-xs text-muted-foreground">
+        <summary className="cursor-pointer select-none px-2 py-1 [&::-webkit-details-marker]:hidden">
+          {running ? "Working..." : `Show steps (${steps.length})`}
+        </summary>
+        <ul className="space-y-0.5 px-2 pb-1.5">
+          {steps.map((s, i) => (
+            <li key={i}>
+              {s.done ? "✓" : "…"} {s.name}
+            </li>
+          ))}
+        </ul>
+      </details>
+    );
+  }
+
   return (
     // A resizable group of its own, laid over the workspace below the header, so opening the chat
     // doesn't resize the doc and canvas. The empty left panel lets clicks through to the editors;
@@ -106,17 +125,29 @@ export function AgentChatPanel({
                     if (part.type === "text")
                       return <span key={i}>{part.text}</span>;
                     if (isToolUIPart(part) || isDynamicToolUIPart(part)) {
-                      const toolName = isDynamicToolUIPart(part)
-                        ? part.toolName
-                        : part.type.replace(/^tool-/, "");
-                      return (
-                        <div
-                          key={i}
-                          className="rounded-md bg-black/20 px-2 py-1 text-xs text-muted-foreground">
-                          {part.state === "output-available" ? "✓" : "…"}{" "}
-                          {toolName}
-                        </div>
+                      // Show one folded group, at the position of the first tool call.
+                      const first = message.parts.findIndex(
+                        (p) => isToolUIPart(p) || isDynamicToolUIPart(p),
                       );
+                      if (i !== first) return null;
+                      const steps = message.parts.flatMap((p) =>
+                        isDynamicToolUIPart(p)
+                          ? [
+                              {
+                                name: p.toolName,
+                                done: p.state === "output-available",
+                              },
+                            ]
+                          : isToolUIPart(p)
+                            ? [
+                                {
+                                  name: p.type.replace(/^tool-/, ""),
+                                  done: p.state === "output-available",
+                                },
+                              ]
+                            : [],
+                      );
+                      return <ToolSteps key={i} steps={steps} />;
                     }
                     return null;
                   })}

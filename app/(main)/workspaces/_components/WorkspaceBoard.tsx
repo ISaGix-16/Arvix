@@ -18,8 +18,6 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
@@ -33,7 +31,6 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { useFetch } from "@/hooks/use-fetch";
 import {
@@ -252,8 +249,8 @@ const WorkspaceBoard = ({ workspaces }: { workspaces: BoardWorkspace[] }) => {
               Delete &ldquo;{selected?.name}&rdquo;?
             </AlertDialogTitle>
             <AlertDialogDescription>
-              This permanently deletes the workspacem, including its doc and
-              cavas. It can&apos;t be undone.
+              This permanently deletes the workspace, including its doc and
+              canvas. It can&apos;t be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
