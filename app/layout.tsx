@@ -5,7 +5,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import AppShell from "@/components/AppShell";
 import { ClerkProvider } from "@clerk/nextjs";
-import { dark } from "@clerk/ui/themes";
+import { shadcn } from "@clerk/ui/themes";
+import { ThemeProvider } from "next-themes";
 import { UpgradeDialogProvider } from "@/components/UpgradeDialog";
 
 const geistSans = Geist({
@@ -34,15 +35,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <ClerkProvider
       appearance={{
-        theme: dark,
-        variables: {
-          colorPrimary: "#F97316",
-        },
+        theme: shadcn,
       }}>
       <html
         lang="en"
-        className={`dark ${geistSans.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased`}>
+        suppressHydrationWarning
+        className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased`}>
         <body className="min-h-full flex flex-col">
+          <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <TooltipProvider>
             <UpgradeDialogProvider>
               <AppShell>{children}</AppShell>
@@ -50,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </TooltipProvider>
 
           <Toaster richColors />
+        </ThemeProvider>
         </body>
       </html>
     </ClerkProvider>

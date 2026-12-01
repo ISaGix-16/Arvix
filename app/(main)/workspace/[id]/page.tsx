@@ -22,6 +22,7 @@ import {
   workspaceOwnerSelect,
 } from "@/lib/billing";
 import { PlanButton } from "@/components/PlanButton";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { ShareDialog } from "./_components/ShareDialog";
 import { AgentToggleButton } from "./_components/AgentToggleButton";
 
@@ -61,7 +62,7 @@ const WorkspacePage = async ({
   return (
     <WorkspaceEditorsProvider>
       <div className="flex h-dvh flex-col overflow-hidden">
-        <header className="flex h-14 shrink-0 items-center border-b border-white/6 bg-background px-4">
+        <header className="flex h-14 shrink-0 items-center border-b border-foreground/6 bg-background px-4">
           <div className="flex flex-1 items-center gap-3">
             <Link
               href="/dashboard"
@@ -80,7 +81,7 @@ const WorkspacePage = async ({
             />
           </div>
 
-          <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-white/3 p-1">
+          <div className="flex items-center gap-1 rounded-lg border border-foreground/10 bg-foreground/3 p-1">
             {(["doc", "both", "canvas"] as const).map((mode) => (
               <Button
                 key={mode}
@@ -101,6 +102,7 @@ const WorkspacePage = async ({
           </div>
 
           <div className="flex flex-1 items-center justify-end gap-2">
+            <ThemeToggle />
             <PlanButton upgradeOnlyWhenOut />
             <ShareDialog
               workspaceId={id}

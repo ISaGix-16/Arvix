@@ -3,7 +3,6 @@
 import { useMemo, useRef } from "react";
 import { useUser } from "@clerk/nextjs";
 import {
-  Tldraw,
   atom,
   computed,
   createTLCurrentUser,
@@ -21,6 +20,7 @@ import {
 } from "tldraw";
 import { useSync, useSyncDemo } from "@tldraw/sync";
 import "tldraw/tldraw.css";
+import { ThemedTldraw } from "@/components/ThemedTldraw";
 import { saveCanvasContent } from "@/actions/canvas";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { EntityTableShapeUtil } from "@/components/EntityTable/EntityTableShapeUtil";
@@ -165,12 +165,11 @@ export function CanvasEditor({
     // isolate keeps tldraw's high z-index layers inside the canvas, so dialogs render above them.
     // The toolbar moves up into the space left by the hidden page menu (! beats tldraw.css).
     <div className="isolate h-full [&_.tlui-main-toolbar--vertical]:top-4!">
-      <Tldraw
+      <ThemedTldraw
         store={store}
         user={currentUser}
         onMount={handleMount}
         components={components}
-        colorScheme="dark"
         shapeUtils={shapeUtils}
         licenseKey={process.env.NEXT_PUBLIC_TLDRAW_LICENSE_KEY}
       />

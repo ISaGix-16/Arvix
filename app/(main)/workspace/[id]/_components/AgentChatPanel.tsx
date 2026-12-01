@@ -70,8 +70,8 @@ export function AgentChatPanel({
           defaultSize={360}
           minSize={280}
           maxSize={640}
-          className="pointer-events-auto flex flex-col border-l border-white/10 bg-card shadow-2xl">
-          <div className="flex h-14 shrink-0 items-center gap-2 border-b border-white/6 px-4 text-sm font-medium">
+          className="pointer-events-auto flex flex-col border-l border-foreground/10 bg-card shadow-2xl">
+          <div className="flex h-14 shrink-0 items-center gap-2 border-b border-foreground/6 px-4 text-sm font-medium">
             <Image
               src="/logos/arvix-mark.png"
               alt=""
@@ -96,7 +96,7 @@ export function AgentChatPanel({
                   className={`max-w-[85%] space-y-1.5 rounded-lg px-3 py-2 text-sm ${
                     message.role === "user"
                       ? "ml-auto bg-primary text-primary-foreground"
-                      : "bg-white/5 text-foreground"
+                      : "bg-foreground/5 text-foreground"
                   }`}>
                   {message.parts.map((part, i) => {
                     if (part.type === "reasoning") {
@@ -112,7 +112,7 @@ export function AgentChatPanel({
                             </span>
                           </div>
                           {part.text && (
-                            <p className="text-[12px] leading-relaxed text-white/35">
+                            <p className="text-[12px] leading-relaxed text-foreground/35">
                               {part.text}
                               {isStreaming && (
                                 <span className="ml-0.5 inline-block h-3 w-0.5 animate-pulse align-middle bg-blue-400/60" />
@@ -165,7 +165,7 @@ export function AgentChatPanel({
               </p>
             )}
             {error && (
-              <p className="rounded-md border border-white/10 bg-white/3 px-3 py-2 text-xs text-muted-foreground">
+              <p className="rounded-md border border-foreground/10 bg-foreground/3 px-3 py-2 text-xs text-muted-foreground">
                 {error.message.includes(PROMPT_LIMIT_ERROR) ? (
                   <>
                     You&apos;re out of agent prompts this month.{" "}
@@ -183,7 +183,7 @@ export function AgentChatPanel({
             )}
           </div>
 
-          <div className="flex shrink-0 items-end gap-2 border-t border-white/6 p-3">
+          <div className="flex shrink-0 items-end gap-2 border-t border-foreground/6 p-3">
             <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -191,7 +191,7 @@ export function AgentChatPanel({
               placeholder="Ask the agent..."
               rows={1}
               disabled={!isReady}
-              className="max-h-32 flex-1 resize-none rounded-md border border-white/10 bg-transparent px-3 py-2 text-sm outline-none focus:border-ring disabled:opacity-50"
+              className="max-h-32 flex-1 resize-none rounded-md border border-foreground/10 bg-transparent px-3 py-2 text-sm outline-none focus:border-ring disabled:opacity-50"
             />
             <MicButton value={input} onChange={setInput} disabled={!isReady} />
             {isBusy ? (

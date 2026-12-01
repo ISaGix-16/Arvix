@@ -1,7 +1,8 @@
 "use client";
 
-import { Tldraw, type Editor, type TLEditorSnapshot } from "tldraw";
+import { type Editor, type TLEditorSnapshot } from "tldraw";
 import "tldraw/tldraw.css";
+import { ThemedTldraw } from "@/components/ThemedTldraw";
 import { EntityTableShapeUtil } from "@/components/EntityTable/EntityTableShapeUtil";
 
 const shapeUtils = [EntityTableShapeUtil];
@@ -17,11 +18,10 @@ export function CanvasViewer({ snapshot }: { snapshot: TLEditorSnapshot | null }
   // isolate keeps tldraw's high z-index layers inside the canvas (see CanvasEditor).
   return (
     <div className="isolate h-full">
-      <Tldraw
+      <ThemedTldraw
         snapshot={snapshot ?? undefined}
         shapeUtils={shapeUtils}
         onMount={handleMount}
-        colorScheme="dark"
         licenseKey={process.env.NEXT_PUBLIC_TLDRAW_LICENSE_KEY}
       />
     </div>

@@ -4,8 +4,7 @@ import type { Block } from "@blocknote/core";
 import React, { useEffect } from "react";
 import { useCreateBlockNote } from "@blocknote/react";
 import { useWorkspaceEditors } from "@/components/WorkspaceEditorsContext";
-import { arvixDarkTheme } from "@/lib/blocknote-theme";
-import { BlockNoteView } from "@blocknote/mantine";
+import { ThemedBlockNoteView } from "@/components/ThemedBlockNoteView";
 import "@blocknote/mantine/style.css";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { saveDocContent } from "@/actions/doc";
@@ -118,7 +117,7 @@ export const CollaborativeEditor = ({
 
   return (
     <div className="h-full overflow-y-auto pt-g">
-      <BlockNoteView editor={editor} theme={arvixDarkTheme} />
+      <ThemedBlockNoteView editor={editor} />
     </div>
   );
 };

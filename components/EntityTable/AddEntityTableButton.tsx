@@ -28,7 +28,7 @@ export function AddEntityTableButton() {
     <button
       onClick={handleClick}
       title="Add table"
-      className="flex size-12 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-white/8 hover:text-foreground">
+      className="flex size-12 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground">
       <svg
         width="18"
         height="18"

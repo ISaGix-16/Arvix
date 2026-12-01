@@ -12,6 +12,7 @@ import {
 } from "@clerk/nextjs";
 import { usePathname } from "next/navigation";
 import { PlanButton } from "@/components/PlanButton";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const SiteHeader = () => {
   const pathname = usePathname();
@@ -30,7 +31,15 @@ const SiteHeader = () => {
           width={314}
           height={160}
           priority
-          className="h-9 w-auto"
+          className="hidden h-9 w-auto dark:block"
+        />
+        <Image
+          src="/logos/arvix-logo-light.png"
+          alt="Arvix"
+          width={314}
+          height={160}
+          priority
+          className="block h-9 w-auto dark:hidden"
         />
       </Link>
 
@@ -55,6 +64,7 @@ const SiteHeader = () => {
       )}
 
       <div className="flex items-center gap-3">
+        <ThemeToggle />
         <Show when="signed-out">
           <SignInButton mode="modal">
             <Button variant="ghost" size="sm">

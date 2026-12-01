@@ -174,7 +174,7 @@ const WorkspaceBoard = ({ workspaces }: { workspaces: BoardWorkspace[] }) => {
           return (
             <div
               key={column.status}
-              className="flex flex-col rounded-lg bg-white/3">
+              className="flex flex-col rounded-lg bg-foreground/3">
               <div className="flex items-center gap-2 px-3 pt-3 pb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                 {column.title}
                 <span className="font-normal">{columnWorkspaces.length}</span>

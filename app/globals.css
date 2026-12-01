@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "@clerk/ui/themes/shadcn.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -103,20 +104,20 @@
   color-scheme: light;
 
   /* Backgrounds */
-  --background: #f7f8fa;
-  --background-secondary: #f0f2f5;
+  --background: #fafafa;
+  --background-secondary: #f0f0f2;
 
   /* Surfaces */
   --card: #ffffff;
-  --card-foreground: #172033;
+  --card-foreground: #131316;
   --popover: #ffffff;
-  --popover-foreground: #172033;
+  --popover-foreground: #131316;
 
   /* Text */
-  --foreground: #172033;
-  --text-secondary: #475467;
-  --text-muted: #667085;
-  --text-disabled: #98a2b3;
+  --foreground: #131316;
+  --text-secondary: #44444b;
+  --text-muted: #62626b;
+  --text-disabled: #9a9aa2;
 
   /* Brand */
   --brand: #c94f0b;
@@ -129,12 +130,12 @@
   --primary-foreground: #ffffff;
 
   /* Secondary */
-  --secondary: #f0f2f5;
-  --secondary-foreground: #344054;
+  --secondary: #f0f0f2;
+  --secondary-foreground: #2a2a30;
 
   /* Muted */
-  --muted: #f0f2f5;
-  --muted-foreground: #667085;
+  --muted: #f0f0f2;
+  --muted-foreground: #62626b;
 
   /* Accent */
   --accent: #fff0e5;
@@ -147,8 +148,8 @@
   --info: #175cd3;
 
   /* Borders and focus */
-  --border: #d0d5dd;
-  --input: #d0d5dd;
+  --border: #dcdce0;
+  --input: #dcdce0;
   --ring: #c94f0b;
 
   /* Charts */
@@ -160,23 +161,23 @@
 
   /* Sidebar */
   --sidebar: #ffffff;
-  --sidebar-foreground: #172033;
+  --sidebar-foreground: #131316;
   --sidebar-primary: #c94f0b;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #fff0e5;
   --sidebar-accent-foreground: #9a3412;
-  --sidebar-border: #eaecf0;
+  --sidebar-border: #e8e8ec;
   --sidebar-ring: #c94f0b;
 
   /* AI assistant */
   --ai-surface: #ffffff;
-  --ai-user: #f0f2f5;
+  --ai-user: #f0f0f2;
   --ai-assistant: #fff7ed;
 
   /* Canvas */
   --canvas: #ffffff;
-  --canvas-grid: #e4e7ec;
-  --canvas-connector: #667085;
+  --canvas-grid: #e6e6ea;
+  --canvas-connector: #62626b;
 
   /* Radius */
   --radius: 0.625rem;
@@ -247,20 +248,20 @@
   color-scheme: dark;
 
   /* Backgrounds */
-  --background: #0d1117;
-  --background-secondary: #10151d;
+  --background: #0f0f10;
+  --background-secondary: #131315;
 
   /* Surfaces */
-  --card: #151b23;
-  --card-foreground: #e6edf3;
-  --popover: #202936;
-  --popover-foreground: #e6edf3;
+  --card: #171719;
+  --card-foreground: #f4f4f5;
+  --popover: #1e1e21;
+  --popover-foreground: #f4f4f5;
 
   /* Text */
-  --foreground: #e6edf3;
-  --text-secondary: #b1bac4;
-  --text-muted: #8491a0;
-  --text-disabled: #626d7a;
+  --foreground: #f4f4f5;
+  --text-secondary: #c4c4ca;
+  --text-muted: #a0a0a8;
+  --text-disabled: #6b6b73;
 
   /* Brand */
   --brand: #f97316;
@@ -273,12 +274,12 @@
   --primary-foreground: #171717;
 
   /* Secondary */
-  --secondary: #252f3d;
-  --secondary-foreground: #e6edf3;
+  --secondary: #232326;
+  --secondary-foreground: #f4f4f5;
 
   /* Muted */
-  --muted: #202936;
-  --muted-foreground: #b1bac4;
+  --muted: #1e1e21;
+  --muted-foreground: #a0a0a8;
 
   /* Accent */
   --accent: #3b2117;
@@ -291,8 +292,8 @@
   --info: #60a5fa;
 
   /* Borders and focus */
-  --border: #30363d;
-  --input: #303b4a;
+  --border: #2e2e33;
+  --input: #36363b;
   --ring: #f97316;
 
   /* Charts */
@@ -303,24 +304,24 @@
   --chart-5: #a78bfa;
 
   /* Sidebar */
-  --sidebar: #10151d;
-  --sidebar-foreground: #e6edf3;
+  --sidebar: #131315;
+  --sidebar-foreground: #f4f4f5;
   --sidebar-primary: #f97316;
   --sidebar-primary-foreground: #171717;
-  --sidebar-accent: #252f3d;
-  --sidebar-accent-foreground: #e6edf3;
-  --sidebar-border: #252d38;
+  --sidebar-accent: #232326;
+  --sidebar-accent-foreground: #f4f4f5;
+  --sidebar-border: #2a2a2e;
   --sidebar-ring: #f97316;
 
   /* AI assistant */
-  --ai-surface: #171d28;
-  --ai-user: #252f3d;
-  --ai-assistant: #19212c;
+  --ai-surface: #171719;
+  --ai-user: #232326;
+  --ai-assistant: #1a1a1c;
 
   /* Canvas */
-  --canvas: #111720;
-  --canvas-grid: #283241;
-  --canvas-connector: #8491a0;
+  --canvas: #121214;
+  --canvas-grid: #2a2a2e;
+  --canvas-connector: #8a8a93;
 }
 
 /* =========================================================

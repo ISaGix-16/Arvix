@@ -66,9 +66,9 @@ export function PlanButton({
       type="button"
       title={`${used.toLocaleString()} of ${limit.toLocaleString()} agent prompts used this month`}
       onClick={isPaid ? undefined : upgrade}
-      className="flex h-full items-center gap-2.5 px-3 transition-colors hover:bg-white/5">
+      className="flex h-full items-center gap-2.5 px-3 transition-colors hover:bg-foreground/5">
       <span className="font-medium text-foreground">{planName}</span>
-      <span className="h-1 w-12 overflow-hidden rounded-full bg-white/10">
+      <span className="h-1 w-12 overflow-hidden rounded-full bg-foreground/10">
         <span
           className={`block h-full rounded-full ${isOut ? "bg-destructive" : "bg-primary"}`}
           style={{ width: `${Math.min(100, (used / limit) * 100)}%` }}
@@ -84,7 +84,7 @@ export function PlanButton({
     isPaid && (!orgId || has?.({ permission: "org:sys_billing:manage" }));
 
   return (
-    <div className="flex h-8 items-center overflow-hidden rounded-full border border-white/10 bg-white/3 text-xs">
+    <div className="flex h-8 items-center overflow-hidden rounded-full border border-foreground/10 bg-foreground/3 text-xs">
       {canManage ? (
         <SubscriptionDetailsButton for={payerType}>
           {usageButton}
@@ -96,7 +96,7 @@ export function PlanButton({
         <button
           type="button"
           onClick={upgrade}
-          className="h-full border-l border-white/10 px-3 font-medium text-primary transition-colors hover:bg-primary/10">
+          className="h-full border-l border-foreground/10 px-3 font-medium text-primary transition-colors hover:bg-primary/10">
           Upgrade
         </button>
       )}
