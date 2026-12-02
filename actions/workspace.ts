@@ -12,7 +12,7 @@ import { canAccessWorkspace } from "@/lib/workspace-access";
 import { randomBytes } from "node:crypto";
 
 function revalidateWorkspaceLists() {
-  revalidatePath("/dashbaord");
+  revalidatePath("/dashboard");
   revalidatePath("/workspaces");
 }
 

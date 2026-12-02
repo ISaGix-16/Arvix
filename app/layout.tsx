@@ -29,6 +29,12 @@ export const metadata: Metadata = {
   title: "Arvix — Ideas into Visuals",
   description:
     "Turn your ideas into complete visual canvases and clear explanations with AI. Describe what you need, and Arvix brings it to life.",
+  manifest: "/manifest.json",
+  icons: {
+    icon: "/icons/favicon.ico",
+    apple: "/icons/apple-touch-icon.png",
+  },
+  openGraph: { images: ["/social/og-image.png"] },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

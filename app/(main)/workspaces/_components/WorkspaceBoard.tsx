@@ -124,7 +124,7 @@ const WorkspaceBoard = ({ workspaces }: { workspaces: BoardWorkspace[] }) => {
       await moveWorkspace(draggableId, status, position);
     } catch {
       setItems(previous);
-      toast.error("Couldn;t move workspace");
+      toast.error("Couldn't move workspace");
     }
   };
 

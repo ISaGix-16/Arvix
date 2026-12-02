@@ -17,7 +17,7 @@
 - Brand orange: `#F97316`
 - Orange hover: `#EA580C`
 - Light-mode primary: `#C94F0B`
-- Dark background: `#0D1117`
+- Dark background: `#0f0f10`
 - Light background: `#F7F8FA`
 
 ## Next.js usage

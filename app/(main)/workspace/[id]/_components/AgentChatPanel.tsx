@@ -105,9 +105,9 @@ export function AgentChatPanel({
                         <div key={i}>
                           <div className="mb-1 flex items-center gap-1.5">
                             <Wand2
-                              className={`h-3 w-3 shrink-0 text-blue-400/60 ${isStreaming ? "animate-pulse" : ""}`}
+                              className={`h-3 w-3 shrink-0 text-info/60 ${isStreaming ? "animate-pulse" : ""}`}
                             />
-                            <span className="text-[10px] font-medium uppercase tracking-wider text-blue-400/50">
+                            <span className="text-[10px] font-medium uppercase tracking-wider text-info/50">
                               {part.text ? "Agent reasoning" : "Thinking..."}
                             </span>
                           </div>
@@ -115,7 +115,7 @@ export function AgentChatPanel({
                             <p className="text-[12px] leading-relaxed text-foreground/35">
                               {part.text}
                               {isStreaming && (
-                                <span className="ml-0.5 inline-block h-3 w-0.5 animate-pulse align-middle bg-blue-400/60" />
+                                <span className="ml-0.5 inline-block h-3 w-0.5 animate-pulse align-middle bg-info/60" />
                               )}
                             </p>
                           )}
