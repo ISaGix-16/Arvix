@@ -26,6 +26,7 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://arvixai.vercel.app"),
   title: "Arvix — Ideas into Visuals",
   description:
     "Turn your ideas into complete visual canvases and clear explanations with AI. Describe what you need, and Arvix brings it to life.",
